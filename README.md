@@ -14,6 +14,16 @@ A skill (shipped as a Claude Code plugin) that turns separate sessions into cont
 - **State that outlives the session.** A `prowadzenie/` folder in your repository holds the state, a log, tasks, session notes, a scratchpad and long-term memory, tidied up by a separate review pass.
 - **Costs, searching for non-obvious solutions, and a rules review when a new model ships** — see `skills/prowadzenie/references/`.
 
+## What you get — at a glance
+
+1. **You give a goal, and the work runs to the end without you.** The session writes the criteria, hands the work to an executor that fixes code rather than tests, and an independent checker verifies every criterion itself. You get a short report.
+2. **Contradictory requirements stop the work.** The executor does not guess what you meant or bend a test; it points out the contradiction, the task waits for your decision, and the session takes the next one.
+3. **"Tests pass" is not "done".** After a larger code change the session cannot end without a verdict from the independent checker.
+4. **Incomplete data shows up at review, not at your client's.** When a service serves only part of a register and its own counter agrees, the rule demands a count from an independent source, so the gap is caught.
+5. **A crashed session loses nothing.** The next session recognises the executor's interrupted work and moves it to a named `git stash`, leaving your own uncommitted changes alone.
+6. **When the work gets stuck, it looks for another approach.** Several helpers propose solutions independently, each gets the cheapest test that could disprove it, and a critic weeds out the weak ones; it picks a direction on its own only if it can be undone.
+7. **After a new model ships, on request, it reviews its own rules** and removes the ones that are no longer needed — one at a time and only with your consent.
+
 ## Examples
 
 **You give a goal; the work runs to the end without you.** You say: *"Add a price-per-square-metre function for the reports."* The lead session writes `prowadzenie/zadania/cena-za-metr.md` with checkable criteria (`cena_za_metr(100000, 30)` returns `3333.33`, a metre value of 0 or less raises an error, the existing tests stay untouched) and hands the work to the executor. When the executor's first run fails because an error message starts with a capital letter, it fixes the code — not the test, not the criterion. The checker then runs the function itself for every criterion before passing it. You get a short report: what was done, what the checker found, what could not be checked.

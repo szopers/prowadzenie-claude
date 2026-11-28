@@ -14,6 +14,22 @@ A skill (shipped as a Claude Code plugin) that turns separate sessions into cont
 - **State that outlives the session.** A `prowadzenie/` folder in your repository holds the state, a log, tasks, session notes, a scratchpad and long-term memory, tidied up by a separate review pass.
 - **Costs, searching for non-obvious solutions, and a rules review when a new model ships** — see `skills/prowadzenie/references/`.
 
+## Examples
+
+**You give a goal; the work runs to the end without you.** You say: *"Add a price-per-square-metre function for the reports."* The lead session writes `prowadzenie/zadania/cena-za-metr.md` with checkable criteria (`cena_za_metr(100000, 30)` returns `3333.33`, a metre value of 0 or less raises an error, the existing tests stay untouched) and hands the work to the executor. When the executor's first run fails because an error message starts with a capital letter, it fixes the code — not the test, not the criterion. The checker then runs the function itself for every criterion before passing it. You get a short report: what was done, what the checker found, what could not be checked.
+
+**Contradictory requirements stop the work instead of being papered over.** A task says that the same discount must return 900 in one criterion and 850 in another. The executor does not guess which one you meant and does not bend a test to make it green: it stops, quotes both criteria and creates nothing. The task is put on hold with a recommendation, and the session moves on to the next one.
+
+**"Tests pass" is not "done".** You change 30 lines in `src/` and try to end the session. The Stop hook blocks it: watched files changed beyond the threshold and there is no checker verdict for this exact state. The session has to hand the change to the independent checker first.
+
+**Incomplete data is caught by the criteria, not by your client.** A task downloads records from a map service that silently serves only the records that have a location on the map — only part of the register. The service's own counter matches the download, so a naive check would pass. The data rule requires a count from an independent source (the publisher's statistics, another file, another service), so the gap shows up at review time.
+
+**A crashed session loses nothing.** The session crashes while the executor is halfway through. The next session finds the `zlecone wykonawcy` (delegated) marker without a result and — once it is older than two hours, or right away after you confirm no other session is running — treats the work as interrupted and moves exactly the executor's changes into a named `git stash` — your own uncommitted changes in other files are recorded with fingerprints and left alone. Nothing is committed unchecked, and nothing is deleted.
+
+**When it gets stuck, it looks for a different approach.** If the same review finding comes back after two fixes, the skill runs a short search once per task: several helpers propose alternatives independently, each idea gets the cheapest test that could disprove it, and a separate critic weeds out the weak ones. It picks a direction on its own only if the direction is reversible and keeps the original criteria; otherwise you choose.
+
+**A new model ships — it checks which of its own rules are now dead weight.** Ask for a rules review ("przegląd reguł") and the skill goes through its own rules, asking of each what model weakness it assumes. It proposes removing one rule at a time, only with your consent, and the change is measured like any other.
+
 ## Installation
 
 In Claude Code:

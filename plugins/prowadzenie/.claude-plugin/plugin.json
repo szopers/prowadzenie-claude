@@ -1,5 +1,5 @@
 {
   "name": "prowadzenie",
   "version": "0.3.0",
-  "description": "Prowadzenie projektu: kryteria odbioru, niezależny sprawdzający, dziennik i porządki w pamięci."
+  "description": "Project steering: acceptance criteria, an executor agent, an independent checker, a work log and memory tidying (skill text in Polish)."
 }

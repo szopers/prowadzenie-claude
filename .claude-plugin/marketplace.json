@@ -1,6 +1,6 @@
 {
   "name": "szopers",
-  "description": "Wtyczki Claude Code autorstwa szopers",
+  "description": "Claude Code plugins by szopers",
   "owner": {
     "name": "szopers"
   },
@@ -8,7 +8,7 @@
     {
       "name": "prowadzenie",
       "source": "./plugins/prowadzenie",
-      "description": "Prowadzenie projektu: kryteria odbioru, wykonawca, niezależny sprawdzający, dziennik i porządki w pamięci."
+      "description": "Project steering: acceptance criteria, an executor agent, an independent checker, a work log and memory tidying (skill text in Polish)."
     }
   ]
 }

@@ -1,47 +1,49 @@
-# prowadzenie — skill do Claude Code
+# prowadzenie — a project-steering skill for Claude Code
 
-Skill (dostarczany jako wtyczka Claude Code), który zamienia pojedyncze sesje w ciągłą, sprawdzaną pracę nad projektem. Teksty skilla są po polsku.
+A skill (shipped as a Claude Code plugin) that turns separate sessions into continuous, independently checked work on a project. *Prowadzenie* is Polish for "running" or "steering" a project.
 
-## Na czym polega
+> **Language note:** the skill's instructions, the agents and the files it creates in your project are written in **Polish**. Claude works with them fine in any language, but expect Polish file names and section headings.
 
-- **Kryteria odbioru przed pracą.** Każde zadanie dostaje plik z celem i sprawdzalnymi kryteriami, spisany zanim ruszy praca.
-- **Wykonawca i niezależny sprawdzający.** Sesja prowadząca nie wykonuje zadania sama: zleca je agentowi `wykonawca`, a wynik ocenia agent `sprawdzajacy` w osobnym kontekście — widzi tylko plik zadania i zmianę, bez rozumowania autora. Werdykt zapisuje on, nie autor.
-- **Bramka końca pracy.** Reguła Stop nie pozwala zakończyć pracy, gdy pilnowane pliki zmieniły się ponad próg, a nie ma werdyktu dla dokładnie tego stanu.
-- **Samodzielność tam, gdzie da się cofnąć.** To, co odwracalne, agent robi i zapisuje; o rzeczy nieodwracalne (wydanie, wydatki, wysyłka na zewnątrz, usuwanie danych) pyta właściciela.
-- **Zadania z danymi.** Zadanie, które pobiera albo przetwarza dane, musi mieć kryteria kompletności: liczbę rekordów porównaną z liczbą niezależną od programu i od usługi wydającej dane, pokrycie, bilans odrzuconych rekordów i próbkę sprawdzoną w źródle.
-- **Stan trwalszy niż sesja.** `prowadzenie/` w repozytorium projektu: stan, dziennik, zadania, notatki z sesji, brudnopis i pamięć stała, porządkowana osobnym przeglądem.
-- **Koszty, szukanie nieoczywistych rozwiązań, przegląd reguł przy nowym modelu** — w `skills/prowadzenie/references/`.
+## How it works
 
-## Instalacja
+- **Acceptance criteria before work.** Every task gets a file with a goal and checkable acceptance criteria, written before any work starts.
+- **Executor and independent checker.** The lead session does not do the task itself: it delegates it to the `wykonawca` (executor) agent, and the result is judged by the `sprawdzajacy` (checker) agent in a separate context — it sees only the task file and the change, never the author's reasoning. The checker records the verdict, not the author.
+- **Stop gate.** A Stop hook blocks ending the work when watched files changed beyond a threshold and there is no verdict for exactly that state.
+- **Autonomy where it can be undone.** Reversible steps the agent takes on its own and logs; irreversible ones (releases, spending, sending anything outside the repo, deleting data) wait for the owner.
+- **Data tasks.** A task that fetches or processes data must have completeness criteria: a record count compared with a number independent of both the program and the service that serves the data, coverage, an accounting of dropped records, and a sample checked against the source.
+- **State that outlives the session.** A `prowadzenie/` folder in your repository holds the state, a log, tasks, session notes, a scratchpad and long-term memory, tidied up by a separate review pass.
+- **Costs, searching for non-obvious solutions, and a rules review when a new model ships** — see `skills/prowadzenie/references/`.
 
-W Claude Code:
+## Installation
+
+In Claude Code:
 
 ```
 /plugin marketplace add szopers/prowadzenie-claude
 /plugin install prowadzenie@szopers
 ```
 
-Druga komenda otwiera wtyczkę w panelu `/plugin`, gdzie potwierdzasz instalację. Z terminala, bez panelu: `claude plugin marketplace add szopers/prowadzenie-claude`, a potem `claude plugin install prowadzenie@szopers`.
+The second command opens the plugin in the `/plugin` panel, where you confirm the installation. From a terminal, without the panel: `claude plugin marketplace add szopers/prowadzenie-claude`, then `claude plugin install prowadzenie@szopers`.
 
-Potem w repozytorium projektu powiedz „załóż prowadzenie” — skill założy katalog `prowadzenie/` i opisze, co zrobił.
+Then, in a project repository, say "załóż prowadzenie" ("set up prowadzenie") — the skill creates the `prowadzenie/` folder and explains what it did.
 
-Wymagania: `git` i Python 3 dostępny jako `python` (z tej nazwy korzystają reguły startu sesji i końca pracy). Sprawdzane na Windows z Git Bash.
+Requirements: `git`, and Python 3 available as `python` (the session-start and Stop hooks call it by that name). Tested on Windows with Git Bash.
 
-## Zawartość
+## Contents
 
 ```
 .claude-plugin/marketplace.json
 plugins/prowadzenie/
   .claude-plugin/plugin.json
-  agents/sprawdzajacy.md       niezależny sprawdzający
-  agents/wykonawca.md          wykonawca jednego zadania
-  hooks/hooks.json             reguły startu sesji i końca pracy
+  agents/sprawdzajacy.md       independent checker
+  agents/wykonawca.md          executor of a single task
+  hooks/hooks.json             session-start and Stop hooks
   skills/prowadzenie/
     SKILL.md
-    references/                zlecenie, koszty, szukanie, przegląd reguł, procedura gita wykonawcy
-    scripts/                   bramka.py, stan.py, miara.py
+    references/                delegation brief, costs, solution search, rules review, executor git procedure
+    scripts/                   bramka.py (gate), stan.py (status), miara.py (metric)
 ```
 
-## Licencja
+## License
 
-MIT — zob. [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
